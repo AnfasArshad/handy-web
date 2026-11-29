@@ -9,7 +9,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export const WHATSAPP_PHONE_NUMBER = '94726108293';
+export const WHATSAPP_PHONE_NUMBER = '94776629403';
 export const DEFAULT_WHATSAPP_MESSAGE =
   'Hello HandySof team! I would like to inquire about your software development services and discuss a project.';
 
