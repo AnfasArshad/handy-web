@@ -1,10 +1,10 @@
 import { NavItem } from '@/types';
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'How we work', href: '#how-we-work' },
-  { label: 'Technology', href: '#technology' },
-  { label: 'What we do', href: '#services' },
-  { label: 'Products', href: '#products' },
+  { label: 'How we work', href: '/#how-we-work' },
+  { label: 'Technology', href: '/#technology' },
+  { label: 'What we do', href: '/#services' },
+  { label: 'Products', href: '/#products' },
 ];
 
 export const WHATSAPP_PHONE_NUMBER = '94776629403';

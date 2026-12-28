@@ -3,13 +3,15 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { NAV_ITEMS } from '@/data/navigation';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,23 +25,25 @@ export default function Navbar() {
       const sections = ['home', 'how-we-work', 'technology', 'services', 'products', 'contact'];
       const scrollPosition = window.scrollY + 120;
 
+      let current = '';
       for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
         if (element) {
           const top = element.offsetTop;
           const height = element.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
+            current = sectionId;
             break;
           }
         }
       }
+      setActiveSection(current);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [pathname]);
 
   // Prevent background scroll when mobile menu is open
   useEffect(() => {
@@ -53,11 +57,12 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (href: string) => {
+  // Scroll when the section is on this page; otherwise let the link navigate home
+  const handleNavClick = (event: React.MouseEvent, href: string) => {
     setMobileMenuOpen(false);
-    const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
+    const element = document.getElementById(href.split('#')[1]);
     if (element) {
+      event.preventDefault();
       element.scrollIntoView();
     }
   };
@@ -74,12 +79,9 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link
-            href="#home"
+            href="/#home"
             className="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-600 rounded-lg group"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('#home');
-            }}
+            onClick={(e) => handleNavClick(e, '/#home')}
             aria-label="HandySof Home"
           >
             <div className="relative h-8 w-[120px] sm:w-[120px] transition-transform duration-200 group-hover:scale-[1.02]">
@@ -96,16 +98,13 @@ export default function Navbar() {
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 ml-auto mr-4">
             {NAV_ITEMS.map((item) => {
-              const sectionId = item.href.replace('#', '');
+              const sectionId = item.href.split('#')[1];
               const isActive = activeSection === sectionId;
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   className={`px-2.5 xl:px-3.5 py-1.5 rounded-full text-[0.95rem] font-medium transition-colors duration-150 ${
                     isActive
                       ? 'text-brand-blue-600 bg-brand-blue-50'
@@ -113,23 +112,20 @@ export default function Navbar() {
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           {/* CTA & Mobile Toggle */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('#contact');
-              }}
+            <Link
+              href="/#contact"
+              onClick={(e) => handleNavClick(e, '/#contact')}
               className="hidden sm:inline-flex items-center justify-center px-4 py-1.5 text-[0.95rem] font-semibold text-white bg-brand-blue-600 rounded-full hover:bg-brand-blue-700 active:bg-brand-blue-800 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-600 focus-visible:ring-offset-2"
             >
               Talk to us
-            </a>
+            </Link>
 
             {/* Mobile Menu Button */}
             <button
@@ -159,16 +155,13 @@ export default function Navbar() {
           >
             <nav className="flex flex-col gap-1.5 sm:gap-2">
               {NAV_ITEMS.map((item) => {
-                const sectionId = item.href.replace('#', '');
+                const sectionId = item.href.split('#')[1];
                 const isActive = activeSection === sectionId;
                 return (
-                  <a
+                  <Link
                     key={item.href}
                     href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.href);
-                    }}
+                    onClick={(e) => handleNavClick(e, item.href)}
                     className={`px-4 py-3 rounded-xl text-base font-medium flex items-center justify-between transition-colors ${
                       isActive
                         ? 'text-brand-blue-600 bg-brand-blue-50/80 font-semibold'
@@ -176,21 +169,18 @@ export default function Navbar() {
                     }`}
                   >
                     <span>{item.label}</span>
-                  </a>
+                  </Link>
                 );
               })}
 
               <div className="pt-3 mt-2 border-t border-slate-100">
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick('#contact');
-                  }}
+                <Link
+                  href="/#contact"
+                  onClick={(e) => handleNavClick(e, '/#contact')}
                   className="w-full inline-flex items-center justify-center px-5 py-3 text-base font-semibold text-white bg-brand-blue-600 rounded-full hover:bg-brand-blue-700 active:bg-brand-blue-800 transition-colors shadow-sm"
                 >
                   Talk to us
-                </a>
+                </Link>
               </div>
             </nav>
           </div>

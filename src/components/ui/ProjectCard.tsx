@@ -1,11 +1,12 @@
 import React from 'react';
 import Image from 'next/image';
+import Button from '@/components/ui/Button';
 import { ProjectItem } from '@/types';
 
 const STATUS_LABELS: Record<ProjectItem['status'], string> = {
   coming_soon: 'In development, coming soon',
   in_development: 'In development',
-  active: 'Available now',
+  active: 'Live now',
 };
 
 export default function ProjectCard({ project }: { project: ProjectItem }) {
@@ -22,6 +23,20 @@ export default function ProjectCard({ project }: { project: ProjectItem }) {
         <p className="mt-6 text-lg font-bold text-brand-teal-700">
           {STATUS_LABELS[project.status]}
         </p>
+        {(project.caseStudyHref || project.websiteHref) && (
+          <div className="mt-8 flex flex-wrap gap-3">
+            {project.caseStudyHref && (
+              <Button size="lg" asLink href={project.caseStudyHref}>
+                See how we built it
+              </Button>
+            )}
+            {project.websiteHref && (
+              <Button size="lg" variant="outline" asLink href={project.websiteHref}>
+                Visit {project.title}
+              </Button>
+            )}
+          </div>
+        )}
       </div>
       {project.logoSrc && (
         <div className="relative h-64 sm:h-80 lg:h-96 order-first md:order-none">

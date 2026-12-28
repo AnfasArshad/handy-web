@@ -18,6 +18,9 @@ export interface ProjectItem {
   description: string;
   logoSrc?: string;
   logoAlt?: string;
+  /** Page on this site that explains how it was built. */
+  caseStudyHref?: string;
+  websiteHref?: string;
   status: 'coming_soon' | 'active' | 'in_development';
 }
 

@@ -52,6 +52,7 @@ src/
 │   ├── globals.css              # Tailwind CSS theme & brand color configuration
 │   ├── icon.png                 # Dynamic App icon
 │   ├── layout.tsx               # Root layout, SEO metadata, OpenGraph, viewport settings
+│   ├── ain/page.tsx             # Ain case study: business, decisions, architecture, delivery
 │   └── page.tsx                 # Home page assembling all sections
 ├── components/
 │   ├── layout/
@@ -63,7 +64,7 @@ src/
 │   │   ├── ProcessSection.tsx   # How we work, from first version to full product
 │   │   ├── TechnologySection.tsx # How we choose technology
 │   │   ├── ServicesSection.tsx  # What we do
-│   │   ├── ProjectsSection.tsx  # Our own products, featuring AIN
+│   │   ├── ProjectsSection.tsx  # Our own products, featuring Ain
 │   │   └── ContactSection.tsx   # Contact form with direct WhatsApp, Email, & LinkedIn
 │   └── ui/
 │       ├── Highlight.tsx        # Highlighter block for one key phrase per headline
@@ -72,6 +73,7 @@ src/
 │       ├── ProjectCard.tsx      # Reusable product card with status
 │       └── SectionHeading.tsx   # Reusable section heading
 ├── data/
+│   ├── ain.ts                   # Ain case study content (keep it true to the real system)
 │   ├── navigation.ts            # Nav links & social channels
 │   ├── process.ts               # How we work steps ("within days" is a promise)
 │   ├── projects.ts              # Projects data (easily extensible)
@@ -104,6 +106,7 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Project Subtitle',
     description: 'Detailed description...',
     logoSrc: '/images/your-logo.png',
+    caseStudyHref: '/your-project', // optional
     status: 'in_development', // or 'coming_soon', 'active'
   },
 ];
