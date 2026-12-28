@@ -1,48 +1,33 @@
 import { ServiceItem } from '@/types';
 
+// The first two are the headline offers and are shown on coloured tiles.
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'web-development',
-    title: 'Web Development',
-    description: 'Modern, responsive and high-performance websites and web applications.',
-    iconName: 'Globe',
-    features: [
-      'Responsive design across all devices',
-      'Modern web frameworks & clean architecture',
-      'Fast loading speeds & SEO optimization',
-    ],
+    id: 'digital-transformation',
+    title: 'Digital transformation',
+    description:
+      'Move your organisation off paper, spreadsheets and disconnected tools, and onto one platform built around how you work.',
+    capabilities: 'Process redesign, workflow automation, data migration',
   },
   {
-    id: 'custom-software',
-    title: 'Custom Software Development',
-    description: 'Software solutions designed around specific business requirements.',
-    iconName: 'Code',
-    features: [
-      'Tailored to your specific workflows',
-      'Scalable backend systems & APIs',
-      'Secure, maintainable codebases',
-    ],
+    id: 'ai-transformation',
+    title: 'AI transformation',
+    description:
+      'Put AI to work where it saves real time, inside the systems your team already uses and with people in control.',
+    capabilities: 'AI assistants, document processing, intelligent search',
   },
   {
-    id: 'business-systems',
-    title: 'Business Management Systems',
-    description: 'Digital systems that help organizations simplify and manage their operations.',
-    iconName: 'Layers',
-    features: [
-      'Intuitive admin dashboards & controls',
-      'Centralized operational records & reporting',
-      'Role-based permissions & security',
-    ],
+    id: 'product-engineering',
+    title: 'Product engineering',
+    description:
+      'Take an idea from first version to a product people rely on, one release at a time.',
+    capabilities: 'Product design, web platforms, continuous delivery',
   },
   {
-    id: 'support-maintenance',
-    title: 'Software Support & Maintenance',
-    description: 'Ongoing improvements, maintenance and technical support for software solutions.',
-    iconName: 'ShieldCheck',
-    features: [
-      'Continuous performance monitoring',
-      'Bug fixes & system updates',
-      'Reliable technical assistance',
-    ],
+    id: 'cloud-integration',
+    title: 'Cloud and integration',
+    description:
+      'Modernise ageing systems, connect them through APIs, and keep them running as you grow.',
+    capabilities: 'Cloud architecture, API platforms, monitoring and support',
   },
 ];

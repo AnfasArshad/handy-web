@@ -1,78 +1,55 @@
 import React from 'react';
 import SectionHeading from '@/components/ui/SectionHeading';
+import Highlight from '@/components/ui/Highlight';
 import { SERVICES } from '@/data/services';
-import { Globe, Code2, Layers, ShieldCheck, Check } from 'lucide-react';
 
-const iconMap = {
-  Globe: Globe,
-  Code: Code2,
-  Layers: Layers,
-  ShieldCheck: ShieldCheck,
+const LIGHT = {
+  tile: 'bg-brand-blue-50',
+  description: 'text-slate-600',
+  capabilities: 'text-brand-blue-600',
 };
+
+const TONES = [
+  {
+    tile: 'bg-brand-blue-800 text-white md:min-h-[26rem]',
+    description: 'text-brand-blue-100',
+    capabilities: 'text-brand-teal-300',
+  },
+  {
+    tile: 'bg-brand-teal-400 md:min-h-[26rem]',
+    description: 'text-brand-blue-950',
+    capabilities: 'text-brand-blue-900',
+  },
+];
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="py-16 sm:py-24 lg:py-28 bg-slate-50/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          badge="Services"
-          title="What We Do"
-          subtitle="We craft digital solutions engineered for reliability, performance, and everyday usability."
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 max-w-6xl mx-auto">
-          {SERVICES.map((service) => {
-            const Icon = iconMap[service.iconName];
+    <section id="services" className="py-24 sm:py-32 lg:py-40 bg-white">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <SectionHeading subtitle="We help organisations rethink how they run, then engineer the technology that makes it happen.">
+          Transform <Highlight>how you work.</Highlight>
+        </SectionHeading>
+        <ul className="mt-14 sm:mt-20 grid md:grid-cols-2 gap-4 sm:gap-5">
+          {SERVICES.map((service, index) => {
+            const tone = TONES[index] ?? LIGHT;
             return (
-              <div
+              <li
                 key={service.id}
-                className="group relative bg-white rounded-2xl p-5 sm:p-7 lg:p-8 border border-slate-200/80 shadow-xs hover:shadow-lg hover:border-brand-teal-500/50 transition-all duration-300 flex flex-col justify-between"
+                className={`rounded-[1.75rem] p-8 sm:p-10 lg:p-12 flex flex-col ${tone.tile}`}
               >
-                <div>
-                  {/* Icon with subtle hover transition */}
-                  <div className="w-12 h-12 sm:w-13 sm:h-13 rounded-xl bg-brand-blue-50 text-brand-blue-600 flex items-center justify-center mb-4 sm:mb-6 group-hover:bg-brand-teal-50 group-hover:text-brand-teal-600 border border-brand-blue-100 group-hover:border-brand-teal-200 transition-colors duration-200">
-                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="text-lg sm:text-xl font-bold text-brand-blue-900 group-hover:text-brand-blue-700 transition-colors mb-2 sm:mb-3">
-                    {service.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
-                    {service.description}
-                  </p>
-                </div>
-
-                {/* Features list */}
-                <div className="pt-4 sm:pt-5 border-t border-slate-100 space-y-2">
-                  {service.features.map((feature, idx) => (
-                    <div key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
-                      <div className="w-4 h-4 rounded-full bg-brand-teal-50 text-brand-teal-600 flex items-center justify-center shrink-0">
-                        <Check className="w-2.5 h-2.5" />
-                      </div>
-                      <span>{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                <h3 className="text-4xl lg:text-5xl font-extrabold tracking-tight text-balance leading-[1.08]">
+                  {service.title}
+                </h3>
+                <p className={`mt-5 text-lg sm:text-xl leading-relaxed ${tone.description}`}>
+                  {service.description}
+                </p>
+                <p className={`mt-auto pt-8 text-lg font-bold leading-snug ${tone.capabilities}`}>
+                  {service.capabilities}
+                </p>
+              </li>
             );
           })}
-        </div>
-
-        {/* Small subtle callout */}
-        <div className="mt-14 text-center">
-          <p className="text-sm text-slate-500">
-            Have a custom requirement?{' '}
-            <a
-              href="#contact"
-              className="text-brand-blue-600 font-semibold hover:text-brand-teal-600 underline underline-offset-4 transition-colors"
-            >
-              Discuss your project with us &rarr;
-            </a>
-          </p>
-        </div>
+        </ul>
       </div>
     </section>
   );

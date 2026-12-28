@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Anek_Latin } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/ui/ScrollToTop';
 
-const inter = Inter({
+const anek = Anek_Latin({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-sans',
@@ -13,18 +13,16 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://handysof.com'),
-  title: 'HandySof | Software Development & Digital Solutions',
+  title: 'HandySof | Technology that feels simple',
   description:
-    'HandySof builds modern, reliable and user-friendly software solutions, web applications and business management systems.',
+    'HandySof is a technology company. We build modern, secure platforms that people enjoy using, with a first version you can try within days.',
   keywords: [
     'HandySof',
-    'Software Development',
-    'Web Applications',
-    'Business Management Systems',
-    'Custom Software',
-    'Digital Solutions',
-    'Next.js',
-    'TypeScript',
+    'Technology Company',
+    'Product Engineering',
+    'Digital Transformation',
+    'AI Transformation',
+    'Cloud and Integration',
   ],
   authors: [{ name: 'HandySof' }],
   creator: 'HandySof',
@@ -32,9 +30,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://handysof.com',
-    title: 'HandySof | Software Development & Digital Solutions',
+    title: 'HandySof | Technology that feels simple',
     description:
-      'HandySof builds modern, reliable and user-friendly software solutions, web applications and business management systems.',
+      'HandySof is a technology company. We build modern, secure platforms that people enjoy using, with a first version you can try within days.',
     siteName: 'HandySof',
     images: [
       {
@@ -47,9 +45,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HandySof | Software Development & Digital Solutions',
+    title: 'HandySof | Technology that feels simple',
     description:
-      'HandySof builds modern, reliable and user-friendly software solutions, web applications and business management systems.',
+      'HandySof is a technology company. We build modern, secure platforms that people enjoy using, with a first version you can try within days.',
     images: ['/images/logo-stacked.png'],
   },
   icons: {
@@ -66,7 +64,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#00608E',
+  themeColor: '#FFFFFF',
 };
 
 export default function RootLayout({
@@ -75,8 +73,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth`} suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col bg-white text-slate-800 antialiased font-sans overflow-x-hidden" suppressHydrationWarning>
+    <html lang="en" className={`${anek.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col bg-white text-brand-blue-950 antialiased font-sans overflow-x-hidden" suppressHydrationWarning>
         {/* Accessible skip link */}
         <a
           href="#main-content"
@@ -85,7 +83,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Navbar />
-        <main id="main-content" className="flex-1 w-full overflow-x-hidden">
+        <main id="main-content" className="flex-1 w-full overflow-x-clip">
           {children}
         </main>
         <Footer />

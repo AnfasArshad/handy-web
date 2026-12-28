@@ -1,17 +1,15 @@
 import { NavItem } from '@/types';
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Why HandySof', href: '#why-us' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'How we work', href: '#how-we-work' },
+  { label: 'Technology', href: '#technology' },
+  { label: 'What we do', href: '#services' },
+  { label: 'Products', href: '#products' },
 ];
 
 export const WHATSAPP_PHONE_NUMBER = '94776629403';
 export const DEFAULT_WHATSAPP_MESSAGE =
-  'Hello HandySof team! I would like to inquire about your software development services and discuss a project.';
+  'Hello HandySof team! I would like to discuss a technology project.';
 
 export function getWhatsAppUrl(customMessage?: string): string {
   const message = customMessage?.trim() || DEFAULT_WHATSAPP_MESSAGE;
@@ -19,7 +17,7 @@ export function getWhatsAppUrl(customMessage?: string): string {
 }
 
 export const SOCIAL_LINKS = {
-  email: 'mailto:handysof@outlook.com',
+  email: 'mailto:hello@handysof.com',
   whatsapp: getWhatsAppUrl(),
   linkedin: 'https://www.linkedin.com/company/handysof/',
   github: 'https://github.com/handysof',

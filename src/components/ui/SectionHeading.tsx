@@ -1,43 +1,18 @@
 import React from 'react';
 
 interface SectionHeadingProps {
-  badge?: string;
-  title: string;
+  children: React.ReactNode;
   subtitle?: string;
-  align?: 'left' | 'center';
-  className?: string;
 }
 
-export default function SectionHeading({
-  badge,
-  title,
-  subtitle,
-  align = 'center',
-  className = '',
-}: SectionHeadingProps) {
-  const isCenter = align === 'center';
-
+export default function SectionHeading({ children, subtitle }: SectionHeadingProps) {
   return (
-    <div
-      className={`mb-8 sm:mb-12 md:mb-16 ${
-        isCenter ? 'text-center mx-auto max-w-2xl' : 'max-w-2xl'
-      } ${className}`}
-    >
-      {badge && (
-        <div
-          className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide uppercase mb-2.5 sm:mb-3 bg-brand-teal-50 text-brand-teal-700 border border-brand-teal-200/60 ${
-            isCenter ? 'mx-auto' : ''
-          }`}
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-teal-500" />
-          {badge}
-        </div>
-      )}
-      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-brand-blue-900 leading-tight">
-        {title}
+    <div className="mx-auto max-w-4xl text-center">
+      <h2 className="text-[2.5rem] sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-balance leading-[1.08]">
+        {children}
       </h2>
       {subtitle && (
-        <p className="mt-3 sm:mt-4 text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed">
+        <p className="mx-auto mt-6 max-w-2xl text-xl sm:text-2xl font-semibold text-slate-500 text-balance leading-snug">
           {subtitle}
         </p>
       )}
