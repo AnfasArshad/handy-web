@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'teal' | 'outline' | 'onDark';
@@ -45,10 +46,10 @@ export default function Button({
 
   if (asLink) {
     return (
-      <a href={href} className={fullClassName}>
+      <Link href={href} className={fullClassName}>
         {children}
         {icon && <span className="transition-transform group-hover:translate-x-0.5">{icon}</span>}
-      </a>
+      </Link>
     );
   }
 
