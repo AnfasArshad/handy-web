@@ -1,23 +1,20 @@
 import React from 'react';
 
 interface SectionHeadingProps {
-  title: string;
+  children: React.ReactNode;
   subtitle?: string;
-  className?: string;
 }
 
-export default function SectionHeading({
-  title,
-  subtitle,
-  className = '',
-}: SectionHeadingProps) {
+export default function SectionHeading({ children, subtitle }: SectionHeadingProps) {
   return (
-    <div className={`max-w-2xl ${className}`}>
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold font-stretch-expanded tracking-tight text-balance text-brand-blue-800 leading-[1.1]">
-        {title}
+    <div className="mx-auto max-w-4xl text-center">
+      <h2 className="text-[2.5rem] sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-balance leading-[1.08]">
+        {children}
       </h2>
       {subtitle && (
-        <p className="mt-5 text-lg text-slate-600 leading-relaxed">{subtitle}</p>
+        <p className="mx-auto mt-6 max-w-2xl text-xl sm:text-2xl font-semibold text-slate-500 text-balance leading-snug">
+          {subtitle}
+        </p>
       )}
     </div>
   );

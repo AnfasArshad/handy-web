@@ -10,37 +10,30 @@ const STATUS_LABELS: Record<ProjectItem['status'], string> = {
 
 export default function ProjectCard({ project }: { project: ProjectItem }) {
   return (
-    <article className="bg-white rounded-2xl p-6 sm:p-10 lg:p-14 grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <article className="rounded-[1.75rem] bg-white p-8 sm:p-12 lg:p-16 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h3 className="text-5xl sm:text-6xl font-extrabold tracking-tight">
+          {project.title}
+        </h3>
+        <p className="mt-2 text-2xl font-bold">{project.subtitle}</p>
+        <p className="mt-5 text-lg sm:text-xl text-slate-600 leading-relaxed">
+          {project.description}
+        </p>
+        <p className="mt-6 text-lg font-bold text-brand-teal-700">
+          {STATUS_LABELS[project.status]}
+        </p>
+      </div>
       {project.logoSrc && (
-        <div className="md:col-span-4 relative h-44 sm:h-56 lg:h-72">
+        <div className="relative h-64 sm:h-80 lg:h-96 order-first md:order-none">
           <Image
             src={project.logoSrc}
             alt={project.logoAlt || project.title}
             fill
-            sizes="(max-width: 768px) 80vw, 380px"
-            className="object-contain object-left md:object-center"
+            sizes="(max-width: 768px) 80vw, 480px"
+            className="object-contain"
           />
         </div>
       )}
-      <div className={project.logoSrc ? 'md:col-span-8' : 'md:col-span-12'}>
-        <h3 className="text-3xl sm:text-4xl font-semibold font-stretch-expanded text-brand-blue-800 leading-tight">
-          {project.title}
-        </h3>
-        <p className="mt-1 text-xl text-slate-700">{project.subtitle}</p>
-        <p className="mt-5 max-w-2xl text-lg text-slate-600 leading-relaxed">
-          {project.description}
-        </p>
-        {project.highlights && (
-          <ul className="mt-5 pl-5 list-disc marker:text-brand-teal-500 space-y-1.5 text-lg text-slate-600">
-            {project.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
-        )}
-        <p className="mt-6 font-semibold text-brand-teal-700">
-          {STATUS_LABELS[project.status]}
-        </p>
-      </div>
     </article>
   );
 }

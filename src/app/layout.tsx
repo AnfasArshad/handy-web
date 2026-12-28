@@ -6,7 +6,6 @@ import Footer from '@/components/layout/Footer';
 import ScrollToTop from '@/components/ui/ScrollToTop';
 
 const anek = Anek_Latin({
-  axes: ['wdth'],
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-sans',
@@ -14,16 +13,16 @@ const anek = Anek_Latin({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://handysof.com'),
-  title: 'HandySof | Technology with security at its heart',
+  title: 'HandySof | Technology that feels simple',
   description:
-    'HandySof is a technology company. We build digital platforms that are secure from day one and easy to use, starting with a version you can try within days.',
+    'HandySof is a technology company. We build modern, secure platforms that people enjoy using, with a first version you can try within days.',
   keywords: [
     'HandySof',
     'Technology Company',
-    'Secure Web Applications',
-    'Business Management Systems',
-    'Custom Systems',
-    'Application Security',
+    'Product Engineering',
+    'Digital Transformation',
+    'AI Transformation',
+    'Cloud and Integration',
   ],
   authors: [{ name: 'HandySof' }],
   creator: 'HandySof',
@@ -31,9 +30,9 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: 'https://handysof.com',
-    title: 'HandySof | Technology with security at its heart',
+    title: 'HandySof | Technology that feels simple',
     description:
-      'HandySof is a technology company. We build digital platforms that are secure from day one and easy to use, starting with a version you can try within days.',
+      'HandySof is a technology company. We build modern, secure platforms that people enjoy using, with a first version you can try within days.',
     siteName: 'HandySof',
     images: [
       {
@@ -46,9 +45,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'HandySof | Technology with security at its heart',
+    title: 'HandySof | Technology that feels simple',
     description:
-      'HandySof is a technology company. We build digital platforms that are secure from day one and easy to use, starting with a version you can try within days.',
+      'HandySof is a technology company. We build modern, secure platforms that people enjoy using, with a first version you can try within days.',
     images: ['/images/logo-stacked.png'],
   },
   icons: {
@@ -75,7 +74,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${anek.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col bg-white text-slate-800 antialiased font-sans overflow-x-hidden" suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col bg-white text-brand-blue-950 antialiased font-sans overflow-x-hidden" suppressHydrationWarning>
         {/* Accessible skip link */}
         <a
           href="#main-content"

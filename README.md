@@ -1,6 +1,6 @@
 # HandySof Corporate Website
 
-A modern, simple, responsive company website for **HandySof** — a technology company with security at its heart.
+A modern, simple, responsive company website for **HandySof** — a technology company that builds modern, secure platforms people enjoy using.
 
 Built with [Next.js](https://nextjs.org) (App Router), [TypeScript](https://www.typescriptlang.org), and [Tailwind CSS v4](https://tailwindcss.com).
 
@@ -13,8 +13,8 @@ The design system strictly adheres to the official HandySof brand identity:
 - **Primary Brand Blue**: `#00608E` — Used for main headings, navbar accents, primary buttons, and key structural elements.
 - **Brand Teal Accent**: `#00A69C` — Used for highlights, feature icons, hover states, and tech badges.
 - **Backgrounds**: White (`#FFFFFF`) and soft off-white (`#F8FAFC`, `#F9FBFC`) with generous whitespace.
-- **Typography**: Anek Latin throughout; its expanded width is used for headlines.
-- **Signature**: The teal stroke of the logo slides between its two posts like a bolt when the hero loads (`BoltMark.tsx`).
+- **Typography**: Anek Latin throughout; extra bold for headlines.
+- **Signature**: The logo mark in 3D, built from small blocks that scatter around the pointer and reassemble (`HeroMark.tsx`, plain canvas, no 3D library).
 
 ---
 
@@ -59,15 +59,14 @@ src/
 │   │   └── Footer.tsx           # Footer with logo, nav links, social icons & copyright
 │   ├── sections/
 │   │   ├── HeroSection.tsx      # Headline, CTAs and the animated mark
-│   │   ├── AboutSection.tsx     # What being a technology company means here
-│   │   ├── SecuritySection.tsx  # Security practice at each project stage
+│   │   ├── HeroMark.tsx         # Interactive 3D logo mark
 │   │   ├── ProcessSection.tsx   # How we work, from first version to full product
 │   │   ├── TechnologySection.tsx # How we choose technology
 │   │   ├── ServicesSection.tsx  # What we do
 │   │   ├── ProjectsSection.tsx  # Our own products, featuring AIN
 │   │   └── ContactSection.tsx   # Contact form with direct WhatsApp, Email, & LinkedIn
 │   └── ui/
-│       ├── BoltMark.tsx         # Vector HandySof mark with the bolt animation
+│       ├── Highlight.tsx        # Highlighter block for one key phrase per headline
 │       ├── Button.tsx           # Reusable button with brand variants
 │       ├── Icons.tsx            # Crisp vector icons for LinkedIn, GitHub, WhatsApp
 │       ├── ProjectCard.tsx      # Reusable product card with status
@@ -76,7 +75,6 @@ src/
 │   ├── navigation.ts            # Nav links & social channels
 │   ├── process.ts               # How we work steps ("within days" is a promise)
 │   ├── projects.ts              # Projects data (easily extensible)
-│   ├── security.ts              # Security commitments by stage (keep these true)
 │   ├── services.ts              # Services data
 │   └── technology.ts            # Technology principles
 └── types/
@@ -106,7 +104,6 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Project Subtitle',
     description: 'Detailed description...',
     logoSrc: '/images/your-logo.png',
-    highlights: ['Key feature 1', 'Key feature 2'],
     status: 'in_development', // or 'coming_soon', 'active'
   },
 ];
@@ -117,6 +114,6 @@ export const PROJECTS: ProjectItem[] = [
 ## 🌐 SEO & Social Sharing
 
 SEO metadata is configured in `src/app/layout.tsx`:
-- **Title**: `HandySof | Technology with security at its heart`
-- **Description**: `HandySof is a technology company. We build digital platforms that are secure from day one and easy to use, starting with a version you can try within days.`
+- **Title**: `HandySof | Technology that feels simple`
+- **Description**: `HandySof is a technology company. We build modern, secure platforms that people enjoy using, with a first version you can try within days.`
 - **OpenGraph & Twitter Cards**: Configured with the official HandySof stacked logo.

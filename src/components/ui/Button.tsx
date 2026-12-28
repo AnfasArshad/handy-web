@@ -20,17 +20,17 @@ export default function Button({
   ...props
 }: ButtonProps) {
   const baseStyles =
-    'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer select-none';
+    'inline-flex items-center justify-center font-semibold rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer select-none';
 
   const sizeStyles = {
     sm: 'text-xs px-3.5 py-2 gap-1.5 min-h-[36px]',
     md: 'text-sm px-4 sm:px-5 py-2.5 gap-2 min-h-[42px]',
-    lg: 'text-base px-5 sm:px-6 py-3 sm:py-3.5 gap-2.5 font-semibold min-h-[46px]',
+    lg: 'text-lg px-7 py-3 gap-2.5 font-semibold min-h-[46px]',
   }[size];
 
   const variantStyles = {
     primary:
-      'bg-brand-blue-600 text-white hover:bg-brand-blue-700 active:bg-brand-blue-800 shadow-sm hover:shadow focus-visible:ring-brand-blue-600',
+      'bg-brand-blue-600 text-white hover:bg-brand-blue-700 active:bg-brand-blue-800 focus-visible:ring-brand-blue-600',
     secondary:
       'bg-slate-100 text-brand-blue-900 hover:bg-slate-200 active:bg-slate-300 focus-visible:ring-slate-400',
     teal:

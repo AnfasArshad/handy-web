@@ -6,14 +6,9 @@ export const PROJECTS: ProjectItem[] = [
     title: 'AIN',
     subtitle: 'Masjid Management System',
     description:
-      'A platform that simplifies Masjid administration and keeps management and the community connected.',
+      'Prayer times, announcements and records in one place, keeping the Masjid and its community connected.',
     logoSrc: '/images/ain-logo.png',
     logoAlt: 'AIN - Masjid Management System Logo',
-    highlights: [
-      'Prayer times, Iqamah schedules and community notifications',
-      'Central records and administration',
-      'A portal for announcements and community engagement',
-    ],
     status: 'coming_soon',
   },
 ];

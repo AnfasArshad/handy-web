@@ -7,6 +7,8 @@ export interface ServiceItem {
   id: string;
   title: string;
   description: string;
+  /** Short, comma-separated list of what the work involves. */
+  capabilities: string;
 }
 
 export interface ProjectItem {
@@ -16,13 +18,7 @@ export interface ProjectItem {
   description: string;
   logoSrc?: string;
   logoAlt?: string;
-  highlights?: string[];
   status: 'coming_soon' | 'active' | 'in_development';
-}
-
-export interface SecurityStage {
-  title: string;
-  description: string;
 }
 
 export interface ProcessStep {

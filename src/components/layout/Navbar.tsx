@@ -20,7 +20,7 @@ export default function Navbar() {
       }
 
       // Determine active section
-      const sections = ['home', 'about', 'security', 'how-we-work', 'technology', 'services', 'products', 'contact'];
+      const sections = ['home', 'how-we-work', 'technology', 'services', 'products', 'contact'];
       const scrollPosition = window.scrollY + 120;
 
       for (const sectionId of sections) {
@@ -66,11 +66,11 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-200/80 py-3 sm:py-3.5'
-          : 'bg-white py-4 sm:py-5'
+          ? 'bg-white/90 backdrop-blur-md border-b border-slate-200 py-2.5'
+          : 'bg-white border-b border-transparent py-2.5'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link
@@ -82,7 +82,7 @@ export default function Navbar() {
             }}
             aria-label="HandySof Home"
           >
-            <div className="relative h-8 w-[120px] sm:h-10 sm:w-[145px] transition-transform duration-200 group-hover:scale-[1.02]">
+            <div className="relative h-8 w-[120px] sm:w-[120px] transition-transform duration-200 group-hover:scale-[1.02]">
               <Image
                 src="/images/logo-horizontal.png"
                 alt="HandySof"
@@ -94,7 +94,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 lg:gap-2">
+          <nav className="hidden lg:flex items-center gap-1 ml-auto mr-4">
             {NAV_ITEMS.map((item) => {
               const sectionId = item.href.replace('#', '');
               const isActive = activeSection === sectionId;
@@ -106,9 +106,9 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-base font-medium transition-colors duration-150 ${
+                  className={`px-2.5 xl:px-3.5 py-1.5 rounded-full text-[0.95rem] font-medium transition-colors duration-150 ${
                     isActive
-                      ? 'text-brand-blue-600 bg-brand-blue-50/70 font-semibold'
+                      ? 'text-brand-blue-600 bg-brand-blue-50'
                       : 'text-slate-600 hover:text-brand-blue-600 hover:bg-slate-50'
                   }`}
                 >
@@ -126,7 +126,7 @@ export default function Navbar() {
                 e.preventDefault();
                 handleNavClick('#contact');
               }}
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-brand-blue-600 rounded-lg hover:bg-brand-blue-700 active:bg-brand-blue-800 transition-all duration-150 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-600 focus-visible:ring-offset-2"
+              className="hidden sm:inline-flex items-center justify-center px-4 py-1.5 text-[0.95rem] font-semibold text-white bg-brand-blue-600 rounded-full hover:bg-brand-blue-700 active:bg-brand-blue-800 transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-600 focus-visible:ring-offset-2"
             >
               Talk to us
             </a>
@@ -187,7 +187,7 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick('#contact');
                   }}
-                  className="w-full inline-flex items-center justify-center px-5 py-3 text-base font-semibold text-white bg-brand-blue-600 rounded-xl hover:bg-brand-blue-700 active:bg-brand-blue-800 transition-colors shadow-sm"
+                  className="w-full inline-flex items-center justify-center px-5 py-3 text-base font-semibold text-white bg-brand-blue-600 rounded-full hover:bg-brand-blue-700 active:bg-brand-blue-800 transition-colors shadow-sm"
                 >
                   Talk to us
                 </a>

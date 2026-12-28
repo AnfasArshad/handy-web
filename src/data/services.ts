@@ -1,28 +1,33 @@
 import { ServiceItem } from '@/types';
 
+// The first two are the headline offers and are shown on coloured tiles.
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'web-platforms',
-    title: 'Web platforms',
+    id: 'digital-transformation',
+    title: 'Digital transformation',
     description:
-      'Fast, accessible websites and web applications that work on every device and hold up as traffic grows.',
+      'Move your organisation off paper, spreadsheets and disconnected tools, and onto one platform built around how you work.',
+    capabilities: 'Process redesign, workflow automation, data migration',
   },
   {
-    id: 'custom-systems',
-    title: 'Custom systems and APIs',
+    id: 'ai-transformation',
+    title: 'AI transformation',
     description:
-      'Back-end systems built around the way you work, with clean interfaces to the tools you already use.',
+      'Put AI to work where it saves real time, inside the systems your team already uses and with people in control.',
+    capabilities: 'AI assistants, document processing, intelligent search',
   },
   {
-    id: 'business-systems',
-    title: 'Business management systems',
+    id: 'product-engineering',
+    title: 'Product engineering',
     description:
-      'One place for records, reporting and daily operations, where each person sees only what their role allows.',
+      'Take an idea from first version to a product people rely on, one release at a time.',
+    capabilities: 'Product design, web platforms, continuous delivery',
   },
   {
-    id: 'support-maintenance',
-    title: 'Support and maintenance',
+    id: 'cloud-integration',
+    title: 'Cloud and integration',
     description:
-      'Security updates, monitoring, fixes and improvements that keep your technology healthy after launch.',
+      'Modernise ageing systems, connect them through APIs, and keep them running as you grow.',
+    capabilities: 'Cloud architecture, API platforms, monitoring and support',
   },
 ];

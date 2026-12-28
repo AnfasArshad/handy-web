@@ -2,18 +2,23 @@ import { TechnologyPrinciple } from '@/types';
 
 export const TECHNOLOGY_PRINCIPLES: TechnologyPrinciple[] = [
   {
-    title: 'Easy to use is a requirement',
+    title: 'Easy to use',
     description:
-      'If people need a manual, we have more work to do. We design around the tasks they do every day and test with real use.',
+      'If people need a manual, we have more work to do.',
   },
   {
-    title: 'Proven practice, every time',
+    title: 'Secure as standard',
     description:
-      'Version control, code review, automated checks and repeatable deployments are how we work on every project, whatever its size.',
+      'Access control, encryption in transit and code review come with everything we build.',
   },
   {
-    title: 'Open standards, no lock-in',
+    title: 'Always current',
     description:
-      'We favour widely used, well-documented tools, so your system can grow, connect to others and be understood by any capable engineer.',
+      'We start on the latest stable releases, follow proven engineering practice and keep upgrading.',
+  },
+  {
+    title: 'Never locked in',
+    description:
+      'We use open, well-documented tools that any capable engineer can pick up.',
   },
 ];
