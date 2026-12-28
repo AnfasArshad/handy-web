@@ -7,8 +7,6 @@ export interface ServiceItem {
   id: string;
   title: string;
   description: string;
-  iconName: 'Globe' | 'Code' | 'Layers' | 'ShieldCheck';
-  features: string[];
 }
 
 export interface ProjectItem {
@@ -16,16 +14,23 @@ export interface ProjectItem {
   title: string;
   subtitle: string;
   description: string;
-  badge?: string;
-  tags: string[];
   logoSrc?: string;
   logoAlt?: string;
   highlights?: string[];
   status: 'coming_soon' | 'active' | 'in_development';
 }
 
-export interface WhyPoint {
+export interface SecurityStage {
   title: string;
   description: string;
-  iconName: 'Users' | 'Cpu' | 'TrendingUp';
+}
+
+export interface ProcessStep {
+  title: string;
+  description: string;
+}
+
+export interface TechnologyPrinciple {
+  title: string;
+  description: string;
 }

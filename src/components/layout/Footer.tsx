@@ -8,9 +8,9 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-slate-900 text-slate-300 pt-12 sm:pt-16 pb-10 sm:pb-12 border-t border-slate-800">
+    <footer className="bg-brand-blue-900 text-brand-blue-100 pt-12 sm:pt-16 pb-10 sm:pb-12 border-t border-brand-blue-700">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-8 sm:pb-12 border-b border-slate-800">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 pb-8 sm:pb-12 border-b border-brand-blue-700">
           {/* Brand Info */}
           <div className="md:col-span-6 space-y-3.5 sm:space-y-4">
             <a
@@ -27,26 +27,22 @@ export default function Footer() {
                 />
               </div>
             </a>
-            <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Building practical digital solutions for a connected world.
-            </p>
-            <p className="text-xs text-slate-500">
-              Reliable software engineering, custom business platforms, and
-              responsive web applications.
+            <p className="text-sm text-brand-blue-200 max-w-sm leading-relaxed">
+              A technology company with security at its heart.
             </p>
           </div>
 
           {/* Navigation Links */}
           <div className="md:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3 sm:mb-4">
-              Navigation
+            <h4 className="text-base font-semibold text-white mb-3 sm:mb-4">
+              On this page
             </h4>
             <ul className="space-y-2 sm:space-y-2.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="text-sm text-slate-400 hover:text-white transition-colors duration-150 inline-block py-0.5"
+                    className="text-sm text-brand-blue-200 hover:text-white transition-colors duration-150 inline-block py-0.5"
                   >
                     {item.label}
                   </a>
@@ -57,8 +53,8 @@ export default function Footer() {
 
           {/* Connect & Social */}
           <div className="md:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-200 mb-3 sm:mb-4">
-              Connect With Us
+            <h4 className="text-base font-semibold text-white mb-3 sm:mb-4">
+              Contact
             </h4>
             <div className="flex items-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
               <a
@@ -66,14 +62,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
-                className="w-10 h-10 rounded-lg bg-slate-800 hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors duration-150"
+                className="w-10 h-10 rounded-lg bg-brand-blue-800 hover:bg-emerald-600 text-brand-blue-100 hover:text-white flex items-center justify-center transition-colors duration-150"
               >
                 <WhatsAppIcon className="w-4 h-4" />
               </a>
               <a
                 href={SOCIAL_LINKS.email}
                 aria-label="Email"
-                className="w-10 h-10 rounded-lg bg-slate-800 hover:bg-brand-blue-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors duration-150"
+                className="w-10 h-10 rounded-lg bg-brand-blue-800 hover:bg-brand-blue-600 text-brand-blue-100 hover:text-white flex items-center justify-center transition-colors duration-150"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -82,7 +78,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-10 h-10 rounded-lg bg-slate-800 hover:bg-sky-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors duration-150"
+                className="w-10 h-10 rounded-lg bg-brand-blue-800 hover:bg-sky-600 text-brand-blue-100 hover:text-white flex items-center justify-center transition-colors duration-150"
               >
                 <LinkedInIcon className="w-4 h-4" />
               </a>
@@ -91,13 +87,13 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="w-10 h-10 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition-colors duration-150"
+                className="w-10 h-10 rounded-lg bg-brand-blue-800 hover:bg-brand-blue-600 text-brand-blue-100 hover:text-white flex items-center justify-center transition-colors duration-150"
               >
                 <GitHubIcon className="w-4 h-4" />
               </a>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Have an inquiry? Send a note to{" "}
+            <p className="text-sm text-brand-blue-200 leading-relaxed">
+              Email us at{" "}
               <a
                 href={SOCIAL_LINKS.email}
                 className="text-brand-teal-400 hover:underline break-all"
@@ -109,14 +105,9 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-slate-500 text-center sm:text-left">
-          <p>&copy; {currentYear} HandySof. All rights reserved.</p>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-6">
-            <span>Modern Software Development</span>
-            <span className="w-1 h-1 rounded-full bg-slate-700 hidden sm:inline-block" />
-            <span>Built with Precision</span>
-          </div>
-        </div>
+        <p className="pt-6 sm:pt-8 text-sm text-brand-blue-200">
+          &copy; {currentYear} HandySof. All rights reserved.
+        </p>
       </div>
     </footer>
   );

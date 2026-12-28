@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'teal' | 'outline';
+  variant?: 'primary' | 'secondary' | 'teal' | 'outline' | 'onDark';
   size?: 'sm' | 'md' | 'lg';
   asLink?: boolean;
   href?: string;
@@ -34,9 +34,11 @@ export default function Button({
     secondary:
       'bg-slate-100 text-brand-blue-900 hover:bg-slate-200 active:bg-slate-300 focus-visible:ring-slate-400',
     teal:
-      'bg-brand-teal-500 text-white hover:bg-brand-teal-600 active:bg-brand-teal-700 shadow-sm hover:shadow focus-visible:ring-brand-teal-500',
+      'bg-brand-teal-500 text-brand-blue-950 hover:bg-brand-teal-400 active:bg-brand-teal-300 focus-visible:ring-white focus-visible:ring-offset-brand-blue-800',
     outline:
       'border border-slate-300 text-slate-700 hover:border-brand-blue-600 hover:text-brand-blue-600 active:bg-brand-blue-50/50 bg-white focus-visible:ring-brand-blue-600',
+    onDark:
+      'border border-brand-blue-300 text-white hover:bg-brand-blue-700 active:bg-brand-blue-600 focus-visible:ring-white focus-visible:ring-offset-brand-blue-800',
   }[variant];
 
   const fullClassName = `${baseStyles} ${sizeStyles} ${variantStyles} ${className}`;

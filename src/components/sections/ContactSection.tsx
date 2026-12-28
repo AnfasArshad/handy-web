@@ -33,7 +33,7 @@ export default function ContactSection() {
 
     const details = hasMessage
       ? `I would like to discuss: ${formData.message.trim()}`
-      : "I would like to inquire about your software development services and discuss a project.";
+      : "I would like to discuss a technology project.";
 
     const emailNote = formData.email.trim()
       ? `\nEmail: ${formData.email.trim()}`
@@ -106,26 +106,25 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-16 sm:py-24 lg:py-28 bg-white border-t border-slate-100"
+      className="py-20 sm:py-28 lg:py-32 bg-white"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          badge="Get in Touch"
-          title="Have an Idea? Let's Build It."
-          subtitle="Looking for a software solution or want to discuss an idea? We'd love to hear from you."
+          title="Tell us what you need to build or protect"
+          subtitle="Describe the problem in your own words. We will help you work out the right technology for it."
+          className="mb-12 sm:mb-16"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 max-w-6xl mx-auto items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Contact Info & Quick Links */}
           <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6 sm:space-y-8">
             <div>
               <h3 className="text-xl font-bold text-brand-blue-900 mb-2 sm:mb-3">
-                Let&apos;s start a conversation
+                Reach us directly
               </h3>
               <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-5 sm:mb-6">
-                Whether you need a full web platform, a business tool, or
-                technical guidance on an upcoming project, we are ready to
-                assist.
+                WhatsApp is the quickest way to start. If you have begun filling
+                in the form, your details carry over to the chat.
               </p>
 
               {/* Direct channels cards */}
@@ -141,11 +140,11 @@ export default function ContactSection() {
                     <WhatsAppIcon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-[11px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider truncate">
-                      Chat on WhatsApp
+                    <div className="text-sm text-slate-500 truncate">
+                      WhatsApp
                     </div>
-                    <div className="text-sm font-semibold text-slate-800 group-hover:text-brand-blue-700 truncate">
-                      Quick Project Consultation
+                    <div className="text-base font-semibold text-slate-800 group-hover:text-brand-blue-700 truncate">
+                      Start a chat
                     </div>
                   </div>
                 </a>
@@ -159,10 +158,10 @@ export default function ContactSection() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-[11px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider truncate">
-                      Email Us
+                    <div className="text-sm text-slate-500 truncate">
+                      Email
                     </div>
-                    <div className="text-sm font-semibold text-slate-800 group-hover:text-brand-blue-700 truncate">
+                    <div className="text-base font-semibold text-slate-800 group-hover:text-brand-blue-700 truncate">
                       handysof@outlook.com
                     </div>
                   </div>
@@ -179,10 +178,10 @@ export default function ContactSection() {
                     <LinkedInIcon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-[11px] sm:text-xs font-medium text-slate-500 uppercase tracking-wider truncate">
-                      Connect on LinkedIn
+                    <div className="text-sm text-slate-500 truncate">
+                      LinkedIn
                     </div>
-                    <div className="text-sm font-semibold text-slate-800 group-hover:text-brand-blue-700 truncate">
+                    <div className="text-base font-semibold text-slate-800 group-hover:text-brand-blue-700 truncate">
                       HandySof
                     </div>
                   </div>
@@ -190,13 +189,12 @@ export default function ContactSection() {
               </div>
             </div>
 
-            {/* Response time note */}
-            <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-600">
-              <span className="font-semibold text-slate-800">
-                Quick Response:
-              </span>{" "}
-              We typically respond within 24 hours during standard business
-              hours.
+            <div className="space-y-3 text-base text-slate-600 leading-relaxed">
+              <p>We typically respond within 24 hours on business days.</p>
+              <p>
+                Found a security issue in something we built? Email us with
+                &ldquo;Security&rdquo; in the subject line.
+              </p>
             </div>
           </div>
 
@@ -210,7 +208,7 @@ export default function ContactSection() {
                     htmlFor="name"
                     className="block text-sm font-medium text-slate-700 mb-1.5"
                   >
-                    Your Name <span className="text-rose-500">*</span>
+                    Your name <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -230,7 +228,7 @@ export default function ContactSection() {
                     htmlFor="email"
                     className="block text-sm font-medium text-slate-700 mb-1.5"
                   >
-                    Email Address <span className="text-rose-500">*</span>
+                    Email address <span className="text-rose-500">*</span>
                   </label>
                   <input
                     type="email"
@@ -259,7 +257,7 @@ export default function ContactSection() {
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Briefly describe your requirements or ideas..."
+                    placeholder="What are you trying to do?"
                     className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-lg bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-blue-600 focus:border-transparent transition-all text-base sm:text-sm resize-y"
                   />
                 </div>
@@ -300,8 +298,8 @@ export default function ContactSection() {
                     }
                   >
                     {status === "loading"
-                      ? "Sending Message..."
-                      : "Send Message"}
+                      ? "Sending message..."
+                      : "Send message"}
                   </Button>
                 </div>
               </form>

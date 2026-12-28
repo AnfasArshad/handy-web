@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { NAV_ITEMS } from '@/data/navigation';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -20,7 +20,7 @@ export default function Navbar() {
       }
 
       // Determine active section
-      const sections = ['home', 'about', 'services', 'projects', 'why-us', 'contact'];
+      const sections = ['home', 'about', 'security', 'how-we-work', 'technology', 'services', 'products', 'contact'];
       const scrollPosition = window.scrollY + 120;
 
       for (const sectionId of sections) {
@@ -58,7 +58,7 @@ export default function Navbar() {
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView();
     }
   };
 
@@ -67,7 +67,7 @@ export default function Navbar() {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'bg-white/95 backdrop-blur-md shadow-xs border-b border-slate-200/80 py-3 sm:py-3.5'
-          : 'bg-white/80 backdrop-blur-sm py-4 sm:py-5'
+          : 'bg-white py-4 sm:py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -94,7 +94,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+          <nav className="hidden lg:flex items-center gap-1 lg:gap-2">
             {NAV_ITEMS.map((item) => {
               const sectionId = item.href.replace('#', '');
               const isActive = activeSection === sectionId;
@@ -106,7 +106,7 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-150 ${
+                  className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-base font-medium transition-colors duration-150 ${
                     isActive
                       ? 'text-brand-blue-600 bg-brand-blue-50/70 font-semibold'
                       : 'text-slate-600 hover:text-brand-blue-600 hover:bg-slate-50'
@@ -128,14 +128,14 @@ export default function Navbar() {
               }}
               className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-brand-blue-600 rounded-lg hover:bg-brand-blue-700 active:bg-brand-blue-800 transition-all duration-150 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-600 focus-visible:ring-offset-2"
             >
-              Let&apos;s Talk
+              Talk to us
             </a>
 
             {/* Mobile Menu Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden w-10 h-10 rounded-lg flex items-center justify-center text-slate-700 hover:text-brand-blue-600 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-600 touch-manipulation"
+              className="lg:hidden w-10 h-10 rounded-lg flex items-center justify-center text-slate-700 hover:text-brand-blue-600 hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue-600 touch-manipulation"
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
@@ -149,12 +149,12 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <>
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs -z-10 md:hidden"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs -z-10 lg:hidden"
             onClick={() => setMobileMenuOpen(false)}
             aria-hidden="true"
           />
           <div
-            className="absolute top-full left-0 right-0 bg-white border-b border-slate-200/90 px-5 py-5 sm:px-6 sm:py-6 shadow-xl max-h-[calc(100vh-80px)] overflow-y-auto md:hidden"
+            className="absolute top-full left-0 right-0 bg-white border-b border-slate-200/90 px-5 py-5 sm:px-6 sm:py-6 shadow-xl max-h-[calc(100vh-80px)] overflow-y-auto lg:hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <nav className="flex flex-col gap-1.5 sm:gap-2">
@@ -176,7 +176,6 @@ export default function Navbar() {
                     }`}
                   >
                     <span>{item.label}</span>
-                    <ArrowRight className="w-4 h-4 text-slate-400" />
                   </a>
                 );
               })}
@@ -190,7 +189,7 @@ export default function Navbar() {
                   }}
                   className="w-full inline-flex items-center justify-center px-5 py-3 text-base font-semibold text-white bg-brand-blue-600 rounded-xl hover:bg-brand-blue-700 active:bg-brand-blue-800 transition-colors shadow-sm"
                 >
-                  Let&apos;s Talk
+                  Talk to us
                 </a>
               </div>
             </nav>
